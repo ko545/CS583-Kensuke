@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -27,12 +26,18 @@ public class Movement : MonoBehaviour
 
     private void Update()
     {
+<<<<<<< HEAD
         // Disable movement while the main menu is active.
         if (IsMainMenuOpen())
         {
             moveDirection = Vector3.zero;
             return;
         }
+=======
+        // Ignore keyboard movement while the main menu is active.
+        if (IsMainMenuOpen())
+            return;
+>>>>>>> 7866a06 (WIP main menu)
 
         if (moveAction == null)
             return;
@@ -43,7 +48,10 @@ public class Movement : MonoBehaviour
 
     private void HandleMovement(Vector2 moveVector)
     {
+<<<<<<< HEAD
         // Convert local movement direction to world space.
+=======
+>>>>>>> 7866a06 (WIP main menu)
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
@@ -58,6 +66,7 @@ public class Movement : MonoBehaviour
                         (right * newSpeed.y);
 
         moveDirection.y = oldY;
+<<<<<<< HEAD
 
         // Apply gravity.
         if (!charController.isGrounded)
@@ -73,4 +82,12 @@ public class Movement : MonoBehaviour
     {
         walkSpeed = speed;
     }
+=======
+
+        if (!charController.isGrounded)
+            moveDirection.y -= gravity * Time.deltaTime;
+
+        charController.Move(moveDirection * Time.deltaTime);
+    }
+>>>>>>> 7866a06 (WIP main menu)
 }

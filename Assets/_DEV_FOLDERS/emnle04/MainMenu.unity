@@ -226,10 +226,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   gameplaySceneName: blender_test
+<<<<<<< HEAD
   logoTexture: {fileID: 2800000, guid: 5a27282736117a841ab22c74512a02ea, type: 3}
   logoWidth: 600
   logoHeight: 400
   logoVerticalOffset: -420
+=======
+  logoTexture: {fileID: 2800000, guid: ad2bea73c65d56e4ebd8ba875f0482ee, type: 3}
+>>>>>>> 7866a06 (WIP main menu)
   showGameplaySceneBackground: 1
   menuCameraName: MenuCamera
   disableGameplayScriptsWhileMenuOpen: 1

@@ -7,6 +7,7 @@ public class Health : MonoBehaviour
     [SerializeField] private float playerHealth = 100f;
     [SerializeField] private float damage = 10f;
 
+<<<<<<< HEAD
     private void Awake()
     {
         maxHealth = Mathf.Max(1f, maxHealth);
@@ -17,6 +18,11 @@ public class Health : MonoBehaviour
     {
         playerHealth = Mathf.Clamp(health, 0f, maxHealth);
         CheckIfPlayerDead();
+=======
+    public void SetHealth(float h)
+    {
+        playerHealth = h;
+>>>>>>> 7866a06 (WIP main menu)
     }
 
     public float GetHealth()
@@ -24,11 +30,14 @@ public class Health : MonoBehaviour
         return playerHealth;
     }
 
+<<<<<<< HEAD
     public float GetMaxHealth()
     {
         return maxHealth;
     }
 
+=======
+>>>>>>> 7866a06 (WIP main menu)
     public void Heal(int healAmount)
     {
         playerHealth = Mathf.Clamp(
