@@ -1,14 +1,22 @@
 using UnityEngine;
 
-// Purpose: Keep track of Player's health. Will change the Gamestate to "Lose" if playerHealth < 0
+// Purpose: Keep track of the player's health.
 public class Health : MonoBehaviour
 {
+    [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float playerHealth = 100f;
     [SerializeField] private float damage = 10f;
 
-    public void SetHealth(float h)
+    private void Awake()
     {
-        playerHealth = h;
+        maxHealth = Mathf.Max(1f, maxHealth);
+        playerHealth = Mathf.Clamp(playerHealth, 0f, maxHealth);
+    }
+
+    public void SetHealth(float health)
+    {
+        playerHealth = Mathf.Clamp(health, 0f, maxHealth);
+        CheckIfPlayerDead();
     }
 
     public float GetHealth()
@@ -16,17 +24,26 @@ public class Health : MonoBehaviour
         return playerHealth;
     }
 
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
+
     public void Heal(int healAmount)
     {
-        playerHealth += healAmount;
+        playerHealth = Mathf.Clamp(
+            playerHealth + healAmount,
+            0f,
+            maxHealth
+        );
+
         PrintPlayerHealth();
     }
-    
+
     public void TakeDamage()
     {
-        playerHealth -= damage;
+        playerHealth = Mathf.Max(0f, playerHealth - damage);
         PrintPlayerHealth();
-
         CheckIfPlayerDead();
     }
 
@@ -37,10 +54,8 @@ public class Health : MonoBehaviour
 
     private void CheckIfPlayerDead()
     {
-        if (playerHealth <= 0)
-        {
+        if (playerHealth <= 0f)
             UpdateGameStateToLose();
-        }
     }
 
     private void UpdateGameStateToLose()
@@ -48,3 +63,4 @@ public class Health : MonoBehaviour
         GameManager.Instance.UpdateGameState(GameState.Lose);
     }
 }
+
