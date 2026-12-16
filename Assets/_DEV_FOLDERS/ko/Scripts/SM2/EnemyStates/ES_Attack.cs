@@ -9,8 +9,9 @@ public class EnemyAttackState : EnemyBaseState
         
         //redundant but just to make sure this is on
         context.AttackRange.gameObject.SetActive(true);
+        context.HitBox.gameObject.SetActive(true);
         //stop the enemy from moving
-        context.agent.isStopped = true;
+        //context.agent.isStopped = true;
         //play animation
         context.animator.Play("attack");
     }
