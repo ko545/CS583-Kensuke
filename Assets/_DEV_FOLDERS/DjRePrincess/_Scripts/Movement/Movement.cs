@@ -47,5 +47,10 @@ public class Movement : MonoBehaviour
         // move the actual char controller
         charController.Move(moveDirection * Time.deltaTime);
     }
+
+    public void SetMovementSpeed(float speed)
+    {
+        walkSpeed = speed;
+    }
 }
 
