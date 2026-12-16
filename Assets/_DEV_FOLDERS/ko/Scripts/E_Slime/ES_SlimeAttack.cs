@@ -14,7 +14,7 @@ public class ES_SlimeAttack : EnemyAttackState
         //used to trigger the exit condition
         waitingToExit = false;
         //stop the enemy from moving
-        context.agent.isStopped = true;
+        //context.agent.isStopped = true;
         //play animation
         context.animator.Play("attack");
     }

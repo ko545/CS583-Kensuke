@@ -28,8 +28,8 @@ public abstract class EnemyStateMachine : MonoBehaviour
     [SerializeField] public EnemySensors HitBox;
     
     [Header("Navigation Agent")]
-    [SerializeField] public NavMeshAgent agent;
-    [SerializeField] private float agentSpeed = 3.5f;
+    //[SerializeField] public NavMeshAgent agent;
+    [SerializeField] public float movementSpeed = 3.5f;
     
     [Header("Animations")]
     [SerializeField] public Animator animator;
@@ -44,7 +44,7 @@ public abstract class EnemyStateMachine : MonoBehaviour
         render.material.color = Color.white;
         
         //set agent speed
-        agent.speed = agentSpeed;
+        //agent.speed = agentSpeed;
         
         //setup initial state
         currentState = IdleState; 
