@@ -19,6 +19,12 @@ public class GameManager : MonoBehaviour
         UpdateGameState(GameState.Play);
     }
 
+    private void Update()
+    {
+        // for deugging purposes (see if next scene, the state is Play)
+        //print(CurrentState);
+    }
+
     public void UpdateGameState(GameState newState)
     {
         CurrentState = newState;
@@ -26,6 +32,9 @@ public class GameManager : MonoBehaviour
         switch (newState)
         {
             case GameState.Play:
+                break;
+
+            case GameState.NextLevel:
                 break;
 
             case GameState.Menu:
@@ -36,7 +45,7 @@ public class GameManager : MonoBehaviour
 
             case GameState.Lose:
                 break;
-
+            
             default:
                 throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
         }
@@ -63,4 +72,5 @@ public enum GameState
     Menu,
     Win,
     Lose,
+    NextLevel,
 }
