@@ -11,10 +11,10 @@
 
 **General goals for each person**:
 - Danae Pascual: 
-    - Player Movement  
+    - Player Movement
     - Player Combat
     - Player Interactions
-    - Game Manager 
+    - Manager 
 - A. Cadena:
     - Enemy Modeling, Rigging & Animation
     - Enemy Implementation & Interactions
@@ -28,8 +28,11 @@
     - Menus
 
 **Current Branches:**
-- Player-Movement : DjRePrincess
+- main (updated with the entry level)
 - Player-Interactions : DjRePrincess  <- this is basically main
 - enemies         : ko545
 - Menuing, UI     : emnle04
 - SFX              : hmoha-dev
+
+**Deleted Branches**   
+- Player-Movement (deleted) : DjRePrincess  
