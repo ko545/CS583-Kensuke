@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_DEV_FOLDERS/emnle04/MainMenu.unity
+    guid: 855b3ca4bf4204a42b724b8d45d2d59e
+  - enabled: 1
+    path: Assets/Scenes/blender_test.unity
+    guid: de7675e4d4d36436caccdbbe082496d9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 651836b81398d4f47a2c7e82366825f6, type: 3}

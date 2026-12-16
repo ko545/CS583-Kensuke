@@ -6,6 +6,16 @@ public class Health : MonoBehaviour
     [SerializeField] private float playerHealth = 100f;
     [SerializeField] private float damage = 10f;
 
+    public void SetHealth(float h)
+    {
+        playerHealth = h;
+    }
+
+    public float GetHealth()
+    {
+        return playerHealth;
+    }
+
     public void Heal(int healAmount)
     {
         playerHealth += healAmount;
