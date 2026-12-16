@@ -478,6 +478,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 1761066374967565188, guid: 806642cb1038a4d468cc010eb88c4d6a, type: 3}
+      propertyPath: playerHealth
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 5149660030554872020, guid: 806642cb1038a4d468cc010eb88c4d6a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5465586

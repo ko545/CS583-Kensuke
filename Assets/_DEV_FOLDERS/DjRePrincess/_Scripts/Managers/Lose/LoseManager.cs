@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 // no audio yet
 public class LoseManager : MonoBehaviour
 {
+    private float ZERO = 0;
     private Movement movementScript;
     //[SerializeField] private AudioSource loseSoundSource;
 
@@ -37,7 +38,7 @@ public class LoseManager : MonoBehaviour
 
     private void DisablePlayerMovement()
     {
-        movementScript.enabled = false;
+        movementScript.SetMovementSpeed(ZERO);
     }
 
     //private void PlayLoseSound()
