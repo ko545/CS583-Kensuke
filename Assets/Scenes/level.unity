@@ -5201,6 +5201,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 671652342641148025, guid: 806642cb1038a4d468cc010eb88c4d6a, type: 3}
+      propertyPath: victoryScreen
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1180818305406160780, guid: 806642cb1038a4d468cc010eb88c4d6a, type: 3}
       propertyPath: m_Name
       value: Player Variant

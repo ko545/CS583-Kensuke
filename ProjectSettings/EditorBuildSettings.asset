@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/level.unity
     guid: fc0716c7605c931b3b097e331448f3c1
+  - enabled: 1
+    path: Assets/_DEV_FOLDERS/emnle04/WinScreen.unity
+    guid: 0c3aa90d030abb9429f60681a09ef7d4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 651836b81398d4f47a2c7e82366825f6, type: 3}

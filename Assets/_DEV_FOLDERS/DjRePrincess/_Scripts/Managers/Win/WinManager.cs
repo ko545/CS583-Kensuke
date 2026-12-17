@@ -1,59 +1,44 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Purpose: If Game State is Win, then roll the WinSequence()
 public class WinManager : MonoBehaviour
 {
+    private VictoryScreen victoryScreen;
+    private bool hasWon;
 
-    // TODO: no win sound yet 
-
-    //[SerializeField] private AudioSource winSoundSource;
-
-    private void Start()
+    private void Awake()
     {
-        //winSoundSource = GetComponent<AudioSource>();
+        GameManager.OnGameStateChanged += GameManagerOnGameStateChanged;
+        victoryScreen = FindAnyObjectByType<VictoryScreen>();
     }
 
-    private void GameManagerOnOnGameStateChanged(GameState state)
+    private void OnDestroy()
     {
-        if (state == GameState.Win)
+        GameManager.OnGameStateChanged -= GameManagerOnGameStateChanged;
+    }
+
+    private void GameManagerOnGameStateChanged(GameState state)
+    {
+        if (state == GameState.Win && !hasWon)
         {
+            hasWon = true;
             StartCoroutine(WinSequence());
         }
     }
 
     private IEnumerator WinSequence()
     {
-        //PlayWinSound();
-        print("Player Wins");
-        yield return new WaitForSeconds(1);
-    }
+        Debug.Log("Player Wins");
 
-    //private void PlayWinSound()
-    //{
-    //    if (winSoundSource.isPlaying)
-    //    {
-    //        return;
-    //    }
-    //    winSoundSource.Play();
+        if (victoryScreen != null)
+        {
+            victoryScreen.ShowVictoryScreen();
+        }
+        else
+        {
+            Debug.LogWarning("No VictoryScreen found in the scene.");
+        }
 
-    //    // do i need to stop it ?
-    //}
-
-
-    // ------------------- default 
-
-    private void Awake()
-    {
-        // subcribe to game state changed event 
-        GameManager.OnGameStateChanged += GameManagerOnOnGameStateChanged;
-    }
-
-    private void OnDestroy()
-    {
-        // unsubcribe to event when this class gets destroyed 
-        GameManager.OnGameStateChanged -= GameManagerOnOnGameStateChanged;
+        yield return null;
     }
 }
