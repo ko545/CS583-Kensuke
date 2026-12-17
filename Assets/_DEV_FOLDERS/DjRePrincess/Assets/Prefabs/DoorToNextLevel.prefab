@@ -125,4 +125,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a91749545591794ea946f3cabb43d6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorToNextLevel
-  promptMessage: Go Inside
+  promptMessage: '[E] Enter'
