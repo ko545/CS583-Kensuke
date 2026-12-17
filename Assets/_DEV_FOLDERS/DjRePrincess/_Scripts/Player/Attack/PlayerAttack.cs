@@ -14,12 +14,15 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject collider;
     private float waitTime = 0.45f;
     private float timer = 0.0f;
+
+    private GameObject parent;
     
     void Start()
     {
         anim = GetComponent<Animator>();
         attackAction = InputSystem.actions.FindAction(attackText);
         collider.SetActive(false);
+        parent = collider.transform.parent.gameObject;
     }
 
     void Update()
@@ -30,6 +33,7 @@ public class PlayerAttack : MonoBehaviour
             collider.SetActive(true);
             //anim.SetTrigger(attackText);
             anim.Play(attackText);
+            SoundManager.sfx.Play(3, parent);
         }
 
         //if the collider is active, deactivate it after waitTime seconds

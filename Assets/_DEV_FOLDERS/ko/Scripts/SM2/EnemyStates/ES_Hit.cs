@@ -21,6 +21,7 @@ public class EnemyHitState : EnemyBaseState
         context.gameObject.transform.LookAt(target);
         
         context.animator.Play("hit");
+        SoundManager.sfx.Play(5, context.gameObject);
     }
 
     public override void UpdateState(EnemyStateMachine context)

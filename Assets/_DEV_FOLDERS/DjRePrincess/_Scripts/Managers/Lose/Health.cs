@@ -38,13 +38,16 @@ public class Health : MonoBehaviour
         );
 
         PrintPlayerHealth();
+        SoundManager.sfx.PlayAtPoint(4,transform.position);
     }
 
     public void TakeDamage()
     {
         playerHealth = Mathf.Max(0f, playerHealth - damage);
         PrintPlayerHealth();
+        SoundManager.sfx.PlayAtPoint(8, transform.position);
         CheckIfPlayerDead();
+        
     }
 
     private void PrintPlayerHealth()

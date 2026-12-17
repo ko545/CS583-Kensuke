@@ -28,12 +28,15 @@ public abstract class EnemyStateMachine : MonoBehaviour
     [SerializeField] public EnemySensors HitBox;
     
     [Header("Navigation Agent")]
-    //[SerializeField] public NavMeshAgent agent;
+    // [SerializeField] public NavMeshAgent agent;
     [SerializeField] public float movementSpeed = 3.5f;
     
     [Header("Animations")]
     [SerializeField] public Animator animator;
     [SerializeField] public GameObject deathEffect;
+
+    [Header("Death Sound Effect")]
+    [SerializeField] public AudioClip deathSound;
 
     [Header("Debug Things")]
     [SerializeField] public MeshRenderer render;
@@ -44,7 +47,7 @@ public abstract class EnemyStateMachine : MonoBehaviour
         render.material.color = Color.white;
         
         //set agent speed
-        //agent.speed = agentSpeed;
+        // agent.speed = agentSpeed;
         
         //setup initial state
         currentState = IdleState; 
@@ -66,7 +69,8 @@ public abstract class EnemyStateMachine : MonoBehaviour
     //kill this object and instantiate effects
     public void DieState()
     {
-        Instantiate(deathEffect, this.transform.position, this.transform.rotation);
+        GameObject deathObject = Instantiate(deathEffect, this.transform.position, this.transform.rotation);
+        deathObject.GetComponent<DeathEffects>().enemyDeathSound = deathSound;
         Destroy(this.gameObject);
     }
 }
