@@ -10258,6 +10258,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7177716983138992413, guid: 33123176566f02641beeebe754834034, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5512196877999580257}
+    - targetCorrespondingSourceObject: {fileID: 7177716983138992413, guid: 33123176566f02641beeebe754834034, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1415896899398957312}
   m_SourcePrefab: {fileID: 100100000, guid: 33123176566f02641beeebe754834034, type: 3}
 --- !u!4 &521618420742019139 stripped
 Transform:
@@ -10310,6 +10313,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PromptMessage
   prompText: {fileID: 7001703313457220455}
+--- !u!114 &1415896899398957312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180818305406160780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d680710a9f5846a4282a7d9f396840b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
+  playerHealth: {fileID: 0}
+  barWidth: 400
+  barHeight: 40
+  screenMargin: 24
 --- !u!4 &5149660030554872020 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3785276503420999237, guid: 33123176566f02641beeebe754834034, type: 3}
