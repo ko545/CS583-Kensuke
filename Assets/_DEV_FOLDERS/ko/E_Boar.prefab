@@ -491,6 +491,7 @@ MonoBehaviour:
   movementSpeed: 5
   animator: {fileID: 870487740012794810}
   deathEffect: {fileID: 9096384623595785872, guid: b427591c716beb0c6bb6fc99e25a3b88, type: 3}
+  deathSound: {fileID: 8300000, guid: 024c4cd25476f4271a25a8397b530081, type: 3}
   render: {fileID: 3091653027311219077}
 --- !u!1 &4828527675455459945
 GameObject:

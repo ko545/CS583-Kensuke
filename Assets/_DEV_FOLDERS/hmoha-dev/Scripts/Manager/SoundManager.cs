@@ -37,8 +37,13 @@ public class SoundManager : MonoBehaviour
             Debug.LogWarning("Sound index out of range: " + sound);
             return;
         }
-
         AudioSource.PlayClipAtPoint(sounds[sound], position);
+    }   
+
+    public void PlayAtPoint(AudioClip clip, Vector3 position)
+    {
+        Debug.Log($"PlayAtPoint(clip) called: {(clip ? clip.name : "NULL")}");
+       AudioSource.PlayClipAtPoint(clip, position);
     }   
 }
 
