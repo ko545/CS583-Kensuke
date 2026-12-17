@@ -29,16 +29,17 @@ public class LevelManager : MonoBehaviour
         int totalSceneCount = SceneManager.sceneCountInBuildSettings - 1;
         int currScene = SceneManager.GetActiveScene().buildIndex;
         int nextScene = currScene + 1;
+        LoadNextScene(nextScene);
 
         // if nextScene will be out of range of the scene index list
-        if (nextScene > totalSceneCount)
-        {
-            LoadFirstScene();
-        }
-        else
-        {
-            LoadNextScene(nextScene);
-        }
+        //if (nextScene > totalSceneCount)
+        //{
+        //    LoadFirstScene();
+        //}
+        //else
+        //{
+        //    LoadNextScene(nextScene);
+        //}
 
     }
 
