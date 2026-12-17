@@ -30,8 +30,7 @@ public class Block : MonoBehaviour
             else
             {
                 healthObj.TakeDamage();
-            }
-            
+            }  
         }
         //print(other.name);
 
