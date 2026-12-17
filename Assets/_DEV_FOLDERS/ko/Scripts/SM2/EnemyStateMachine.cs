@@ -66,7 +66,8 @@ public abstract class EnemyStateMachine : MonoBehaviour
     //kill this object and instantiate effects
     public void DieState()
     {
-        Instantiate(deathEffect, this.transform.position, this.transform.rotation);
+        GameObject bombaclaart = Instantiate(deathEffect, this.transform.position, this.transform.rotation);
+        SoundManager.sfx.PlayAtPoint(1, bombaclaart.transform.position);
         Destroy(this.gameObject);
     }
 }

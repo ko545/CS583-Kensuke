@@ -9,20 +9,25 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] private float walkSpeed = 10f;
     [SerializeField] private float gravity = 9.82f;
+    [SerializeField] float soundTimer;
     private CharacterController charController;
     private InputAction moveAction;
     private Vector3 moveDirection = Vector3.zero;
+    private AudioSource footStepSource;
+    private bool alternatingFootstepBool;
 
     private void Start()
     {
         charController = GetComponent<CharacterController>();
         moveAction = InputSystem.actions.FindAction("Move");
+        footStepSource = charController.gameObject.AddComponent<AudioSource>();
     }
 
     private void Update()
     {
         Vector2 moveVector = moveAction.ReadValue<Vector2>();
         HandleMovement(moveVector);
+        handleSoundMovement(moveVector.magnitude);
     }
 
     private void HandleMovement(Vector2 moveVector)
@@ -46,6 +51,40 @@ public class Movement : MonoBehaviour
 
         // move the actual char controller
         charController.Move(moveDirection * Time.deltaTime);
+
+        
+    }
+
+    private void handleSoundMovement(float magnitude)
+    {
+     if(magnitude > 0)
+     {
+        if(soundTimer >= 0)
+        {
+            soundTimer -= Time.deltaTime;
+        }   
+        if(soundTimer < 0)
+        {
+            if(alternatingFootstepBool == true)
+            {
+                footStepSource.pitch = 0.5f;
+            }
+            else
+            {
+                footStepSource.pitch = 1.0f;
+            }
+            alternatingFootstepBool = !alternatingFootstepBool;
+            
+            footStepSource.PlayOneShot(SoundManager.sfx.sounds[2],0.5f);
+            soundTimer = 0.25f;
+
+         }
+     }
+     else
+     {
+        soundTimer = 0;
+        footStepSource.Stop();
+     }
     }
 }
 

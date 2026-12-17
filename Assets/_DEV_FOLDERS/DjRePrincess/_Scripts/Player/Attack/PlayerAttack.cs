@@ -30,6 +30,7 @@ public class PlayerAttack : MonoBehaviour
             collider.SetActive(true);
             //anim.SetTrigger(attackText);
             anim.Play(attackText);
+            SoundManager.sfx.Play(3, collider);
         }
 
         //if the collider is active, deactivate it after waitTime seconds

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Collections;
 
 public class DeathEffects : MonoBehaviour
 {
@@ -10,13 +11,15 @@ public class DeathEffects : MonoBehaviour
     {
         E1.Play();
         E2.Play();
+        StartCoroutine(DeathSoundRoutine());
     }
 
-    private void Update()
+    private IEnumerator DeathSoundRoutine()
     {
-        if (this.transform.childCount <= 0)
-        {
-            Destroy(this.gameObject);
-        }
+        yield return new WaitForSeconds(0.1f);
+        SoundManager.sfx.PlayAtPoint(1, transform.position);
+
+        Destroy(this.gameObject);
     }
 }
+    
