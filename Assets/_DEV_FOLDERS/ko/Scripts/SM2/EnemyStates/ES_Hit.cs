@@ -15,7 +15,10 @@ public class EnemyHitState : EnemyBaseState
         wait = 1.0f;
         
         //context.wasHit = false;
-        context.gameObject.transform.LookAt(context.ChaseRange.getTargetPosition());
+        Vector3 target = context.ChaseRange.getTargetPosition();
+        target.y = context.gameObject.transform.position.y;
+        
+        context.gameObject.transform.LookAt(target);
         
         context.animator.Play("hit");
         SoundManager.sfx.Play(5, context.gameObject);

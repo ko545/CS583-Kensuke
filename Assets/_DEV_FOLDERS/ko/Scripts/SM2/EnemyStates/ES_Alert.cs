@@ -8,10 +8,12 @@ public class EnemyAlertState : EnemyBaseState
         context.render.material.color = Color.blue;
 
         context.alert = true;
+        //context.agent.ResetPath();
         
         //deactivate the attack sensor. player is not in view
         context.ViewRange.gameObject.SetActive(false);
         context.ChaseRange.gameObject.SetActive(true);
+        context.HitBox.gameObject.SetActive(false);
         
         //play animation
         context.animator.Play("idle");

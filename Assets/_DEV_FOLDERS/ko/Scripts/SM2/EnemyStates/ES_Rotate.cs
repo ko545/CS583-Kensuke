@@ -17,6 +17,10 @@ public class EnemyRotateState : EnemyBaseState
         context.AttackRange.gameObject.SetActive(true);
         //play animation
         context.animator.Play("walk");
+
+        //context.agent.isStopped = true;
+        //context.agent.SetDestination(context.ChaseRange.getTargetPosition());
+        //context.agent.CalculatePath()
     }
 
     public override void UpdateState(EnemyStateMachine context)
